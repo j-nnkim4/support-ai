@@ -1,0 +1,24 @@
+# deploy config for render (https://render.com), a free/cheap place to host the backend
+# render reads this file automatically when you connect the repo. you set the secret api key
+# in render's dashboard (not in this file), so it never gets committed to git
+services:
+  - type: web
+    name: support-ai
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: ANTHROPIC_API_KEY
+        sync: false # <- you paste this into the render dashboard, kept secret
+      - key: MODEL
+        value: claude-haiku-4-5
+      - key: NODE_ENV
+        value: production # turns on twilio webhook signature validation
+      # twilio (missed-call text-back), set these in the dashboard once you have an account:
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: PUBLIC_BASE_URL
+        sync: false # e.g. https://support-ai-xxxx.onrender.com (for webhook signature checks)

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sunrise Bakery (pretend client site)</title>
+    <style>
+      body { margin: 0; font: 16px/1.6 Georgia, serif; color: #2b2b2b; }
+      header { background: #3b2f2f; color: #fff; padding: 40px 24px; text-align: center; }
+      header h1 { margin: 0; font-size: 32px; }
+      main { max-width: 720px; margin: 0 auto; padding: 40px 24px; }
+      h2 { color: #7a4a2b; }
+      .note { background: #fef7ed; border: 1px solid #f0d8b8; padding: 14px 16px; border-radius: 10px; font-size: 14px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Sunrise Bakery</h1>
+      <p>Fresh bread &amp; pastries, baked daily</p>
+    </header>
+    <main>
+      <p class="note">
+        This is a stand-in for a <strong>client's own website</strong>. The chat bubble in the
+        bottom-right is the embedded widget - the only thing the business pastes onto their page.
+        Open it with <code>?cid=YOUR_CLIENT_ID</code> in the URL to point it at a stored business.
+      </p>
+      <h2>About us</h2>
+      <p>We've been serving the neighborhood since 2014 with sourdough, croissants, and custom cakes.</p>
+      <h2>Visit</h2>
+      <p>Open Tuesday-Sunday, 7am-3pm. Closed Mondays.</p>
+    </main>
+
+    <script>
+      // a real client's snippet is literally just the one <script> line below, with their id filled in
+      // here we read the id from ?cid= so this demo page can point at any business we've ingested
+      var cid = new URLSearchParams(location.search).get('cid') || 'SET_ME';
+      var script = document.createElement('script');
+      script.src = '/widget.js';
+      script.setAttribute('data-client-id', cid);
+      script.setAttribute('data-title', 'Sunrise Bakery - Help');
+      script.setAttribute('data-color', '#7a4a2b');
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>
